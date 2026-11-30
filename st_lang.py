@@ -426,6 +426,32 @@ SOURCE = [
     'No pude leer la configuración: estaba dañada. La he guardado aparte en {0} y sigo con la de fábrica; tendrás que volver a elegir el motor, la voz y el servidor.',  # 407
     'Ya hay una voz «{0}». ¿La sustituyo por esta? La de ahora se pierde.',  # 408
     'Whisper se cortó a mitad del audio (¿falta memoria?). Lo transcrito se ha guardado; puedes Reanudar.',  # 409
+    'Exportar para compartir…',  # 410
+    'Guarda el libro en un archivo para mandarlo por WhatsApp, Telegram o correo y abrirlo en otro Storyteller, en el ordenador o en el móvil',  # 411
+    'Abre un EPUB para narrarlo, o un libro que te han compartido (.storyteller). También puedes arrastrarlo a la ventana.',  # 412
+    'Este archivo no es un libro de Storyteller (.storyteller) o está dañado.',  # 413
+    'Este libro se guardó con una versión más nueva de Storyteller (formato {0}). Actualiza Storyteller para abrirlo.',  # 414
+    'El libro compartido está dañado o incompleto, no lo abro: {0}',  # 415
+    'El libro compartido es demasiado grande o está mal hecho, no lo abro: {0}',  # 416
+    'No pude convertir el audio a MP3 (¿está ffmpeg instalado?): {0}',  # 417
+    'Este libro no tiene nada que compartir todavía.',  # 418
+    'No pude guardar o abrir el libro: {0}',  # 419
+    'Elige un EPUB o un libro de Storyteller',  # 420
+    'Libros EPUB o de Storyteller (*.epub *.storyteller);;Todos (*.*)',  # 421
+    'Abrir un libro compartido',  # 422
+    'Este archivo no es un EPUB ni un libro de Storyteller.',  # 423
+    'Abriendo «{0}»…',  # 424
+    '«{0}» ya está en tu biblioteca. ¿Lo añado como copia aparte, «{1}»? El que tienes no se toca.',  # 425
+    'Exportar para compartir',  # 426
+    'Ocupa {0}: más de lo que aceptan WhatsApp y Telegram (2 GB). Para mandarlo, usa una nube o un cable. ¿Lo guardo igualmente?',  # 427
+    'Preparando «{0}» para compartir…',  # 428
+    '¿Qué quieres compartir de «{0}»?',  # 429
+    'El audiolibro ocupa {0}: el correo no suele aceptar más de 25 MB, pero WhatsApp y Telegram sí (hasta 2 GB).',  # 430
+    'Audiolibro (.storyteller) · {0}',  # 431
+    'Libro (EPUB) · {0}',  # 432
+    'Libro de Storyteller (*.storyteller)',  # 433
+    'Guardar para compartir',  # 434
+    'Listo: {0}\nMándalo por WhatsApp, Telegram o correo. En el móvil se abre con Storyteller Mobile; en el ordenador, con «Abrir EPUB…» o arrastrándolo a la ventana.',  # 435
 ]
 
 HERE = Path(__file__).resolve().parent / "i18n"

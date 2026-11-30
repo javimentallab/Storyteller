@@ -409,3 +409,29 @@
 407|De instellingen konden niet worden gelezen: het bestand was beschadigd. Het is apart opgeslagen als {0} en de standaardinstellingen worden gebruikt; je moet engine, stem en server opnieuw kiezen.
 408|Er is al een stem ‘{0}’. Vervangen door deze? De huidige gaat verloren.
 409|Whisper stopte halverwege de audio (te weinig geheugen?). Wat getranscribeerd is, is opgeslagen; je kunt Hervatten.
+410|Exporteren om te delen…
+411|Bewaart het boek in een bestand om het via WhatsApp, Telegram of e-mail te sturen en het in een andere Storyteller te openen, op een computer of telefoon
+412|Opent een EPUB om voor te lezen, of een boek dat met je is gedeeld (.storyteller). Je kunt het ook naar het venster slepen.
+413|Dit bestand is geen Storyteller-boek (.storyteller) of het is beschadigd.
+414|Dit boek is bewaard met een nieuwere versie van Storyteller (formaat {0}). Werk Storyteller bij om het te openen.
+415|Het gedeelde boek is beschadigd of onvolledig, ik open het niet: {0}
+416|Het gedeelde boek is te groot of slecht gemaakt, ik open het niet: {0}
+417|Ik kon de audio niet naar MP3 omzetten (is ffmpeg geïnstalleerd?): {0}
+418|Dit boek heeft nog niets om te delen.
+419|Ik kon het boek niet bewaren of openen: {0}
+420|Kies een EPUB of een Storyteller-boek
+421|EPUB- of Storyteller-boeken (*.epub *.storyteller);;Alle (*.*)
+422|Een gedeeld boek openen
+423|Dit bestand is geen EPUB en geen Storyteller-boek.
+424|‘{0}’ openen…
+425|‘{0}’ staat al in je bibliotheek. Zal ik het als aparte kopie toevoegen, ‘{1}’? Het boek dat je hebt blijft ongewijzigd.
+426|Exporteren om te delen
+427|Het neemt {0} in beslag: meer dan WhatsApp en Telegram accepteren (2 GB). Gebruik een cloud of een kabel om het te sturen. Toch bewaren?
+428|‘{0}’ klaarmaken om te delen…
+429|Wat wil je van ‘{0}’ delen?
+430|Het luisterboek neemt {0} in beslag: e-mail accepteert meestal niet meer dan 25 MB, WhatsApp en Telegram wel (tot 2 GB).
+431|Luisterboek (.storyteller) · {0}
+432|Boek (EPUB) · {0}
+433|Storyteller-boek (*.storyteller)
+434|Bewaren om te delen
+435|Klaar: {0}\nStuur het via WhatsApp, Telegram of e-mail. Op een telefoon open je het met Storyteller Mobile; op een computer met ‘EPUB openen…’ of door het naar het venster te slepen.

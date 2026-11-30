@@ -62,6 +62,11 @@ XTTS or a voice service; **F5 and Whisper are optional** and are installed apart
   asks whether to stop the current one, which stays saved, and switch to it.
 - **Library**: resume half-done books, **regenerate** one from its original EPUB, and
   delete it.
+- **Share a book by message**: *Export to share…* on a book saves its EPUB or, if it is narrated, a
+  `.storyteller` file with the audio, the synced text and where you were listening, to send by WhatsApp,
+  Telegram, email… *Open EPUB…* (or dragging the file onto the window, or `Storyteller.bat <file>`) opens one
+  that arrives, also from Storyteller Mobile, ready to listen without narrating anything again. No server or
+  network of yours involved: the file is the whole book. [Format](docs/share-format.md).
 - **Translate documents** (*Translate…* button) with **TranslateGemma**: EPUB, PDF, Word,
   PowerPoint, Excel, subtitles (SRT/VTT), TXT and Markdown, between the interface
   languages. Paragraphs, headings, tables and subtitle timings are kept (italics or bold
@@ -256,7 +261,8 @@ An installation from an earlier version, with everything in `engine/.venv` and `
 - **Windows:** `Storyteller.bat` (or `pythonw storyteller.py`).
 - **Linux/macOS:** `./storyteller.sh` (or `python3 storyteller.py`).
 
-Arguments: `storyteller.py <book.epub>` generates, `--book <folder>` opens a finished one.
+Arguments: `storyteller.py <book.epub>` generates, `storyteller.py <book.storyteller>` adds a shared book to the
+library, `--book <folder>` opens a finished one.
 
 **Interface languages (18):** English, Spanish, Catalan, Galician, Basque, Portuguese, French,
 German, Italian, Dutch, Polish, Russian, Ukrainian, Chinese, Japanese, Korean, Thai and Hindi. It follows
@@ -301,6 +307,8 @@ If a release changes the `requirements.txt` of an engine, the app says so: repea
   standard API, same output format. No graphics card or voice model needed on this computer.
 - `st_server.py` — that service with your own XTTS and voices, for this app on another computer,
   the mobile app or any other client ([API](docs/server-api.md)).
+- `st_share.py` — the `.storyteller` package to share a book by message: write, check and open it (no Qt;
+  [format](docs/share-format.md), the same as the mobile app's).
 - `st_update.py` — *Check for updates*: compares versions, downloads a release and installs it (no Qt;
   tested with a simulated network).
 - `st_translate.py` + `engine/cc_translate.py` — document translation screen and engine

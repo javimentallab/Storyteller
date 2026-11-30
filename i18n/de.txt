@@ -409,3 +409,29 @@
 407|Die Einstellungen konnten nicht gelesen werden: Die Datei war beschädigt. Sie wurde separat als {0} gespeichert, und es geht mit den Standardeinstellungen weiter; du musst Engine, Stimme und Server neu wählen.
 408|Es gibt schon eine Stimme „{0}“. Durch diese ersetzen? Die bisherige geht verloren.
 409|Whisper brach mitten im Audio ab (zu wenig Speicher?). Das Transkribierte ist gespeichert; du kannst Fortsetzen.
+410|Zum Teilen exportieren…
+411|Speichert das Buch in einer Datei, um es per WhatsApp, Telegram oder E-Mail zu senden und in einem anderen Storyteller zu öffnen, am Computer oder auf dem Telefon
+412|Öffnet ein EPUB zum Vorlesen oder ein Buch, das jemand mit dir geteilt hat (.storyteller). Du kannst es auch ins Fenster ziehen.
+413|Diese Datei ist kein Storyteller-Buch (.storyteller) oder sie ist beschädigt.
+414|Dieses Buch wurde mit einer neueren Version von Storyteller gespeichert (Format {0}). Aktualisiere Storyteller, um es zu öffnen.
+415|Das geteilte Buch ist beschädigt oder unvollständig, ich öffne es nicht: {0}
+416|Das geteilte Buch ist zu groß oder fehlerhaft, ich öffne es nicht: {0}
+417|Ich konnte das Audio nicht in MP3 umwandeln (ist ffmpeg installiert?): {0}
+418|Dieses Buch hat noch nichts zum Teilen.
+419|Ich konnte das Buch nicht speichern oder öffnen: {0}
+420|Wähle ein EPUB oder ein Storyteller-Buch
+421|EPUB- oder Storyteller-Bücher (*.epub *.storyteller);;Alle (*.*)
+422|Ein geteiltes Buch öffnen
+423|Diese Datei ist weder ein EPUB noch ein Storyteller-Buch.
+424|„{0}“ wird geöffnet…
+425|„{0}“ ist schon in deiner Bibliothek. Soll ich es als eigene Kopie hinzufügen, „{1}“? Dein vorhandenes Buch bleibt unverändert.
+426|Zum Teilen exportieren
+427|Es belegt {0}: mehr, als WhatsApp und Telegram annehmen (2 GB). Zum Senden nutze eine Cloud oder ein Kabel. Trotzdem speichern?
+428|„{0}“ wird zum Teilen vorbereitet…
+429|Was möchtest du von „{0}“ teilen?
+430|Das Hörbuch belegt {0}: E-Mail nimmt meist nicht mehr als 25 MB an, WhatsApp und Telegram schon (bis 2 GB).
+431|Hörbuch (.storyteller) · {0}
+432|Buch (EPUB) · {0}
+433|Storyteller-Buch (*.storyteller)
+434|Zum Teilen speichern
+435|Fertig: {0}\nSende es per WhatsApp, Telegram oder E-Mail. Auf dem Telefon öffnet es Storyteller Mobile; am Computer über „EPUB öffnen…“ oder indem du es ins Fenster ziehst.

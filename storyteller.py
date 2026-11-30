@@ -24,6 +24,7 @@ from st_lang import _, LANG  # interface texts in the user's language
 from st_translate import TranslatePage, _sz  # pantalla «Traducir documentos»
 from st_pages import FOLLOW_PAUSE, PAGE_LETTERS, Follow, book_pages  # página y seguir lo que suena
 import st_update  # «Buscar actualizaciones»
+import st_share  # compartir un libro por mensaje (.storyteller)
 from st_core import (ACTIVE_GEN, EtaTracker, _atomic_write, book_resumable, chapter_is_partial, install_incoming,
                      live_manifest, merge_stream_manifests, parse_count, prepare_resume, read_gen_state,
                      recover_interrupted, RemoteProgress, slug, free_book_name, set_aside_book, restore_book,
@@ -1712,6 +1713,7 @@ class BookCard(QFrame):
     opened = Signal(str)
     deleted = Signal(str)
     resumed = Signal(str)
+    shared = Signal(str)
 
     def __init__(self, book):
         super().__init__()
@@ -1738,6 +1740,12 @@ class BookCard(QFrame):
             self.resumeBtn.setCursor(Qt.PointingHandCursor)
             self.resumeBtn.clicked.connect(lambda: self.resumed.emit(self.dir))
             row.addWidget(self.resumeBtn, 0, Qt.AlignTop)
+        self.shareBtn = QPushButton(_("Exportar para compartir…")); self.shareBtn.setObjectName("tb")
+        self.shareBtn.setToolTip(_("Guarda el libro en un archivo para mandarlo por WhatsApp, Telegram o correo y "
+                                   "abrirlo en otro Storyteller, en el ordenador o en el móvil"))
+        self.shareBtn.setCursor(Qt.PointingHandCursor)
+        self.shareBtn.clicked.connect(lambda: self.shared.emit(self.dir))
+        row.addWidget(self.shareBtn, 0, Qt.AlignTop)
         self.delBtn = QPushButton("🗑"); self.delBtn.setObjectName("trash")
         self.delBtn.setToolTip(_("Eliminar este libro")); self.delBtn.setCursor(Qt.PointingHandCursor)
         self.delBtn.clicked.connect(lambda: self.deleted.emit(self.dir))
@@ -1787,6 +1795,7 @@ class LibraryPage(QWidget):
     listenGen = Signal()                                  # abrir el libro que se está narrando
     openTranslate = Signal()
     checkUpdates = Signal()
+    shareBook = Signal(str)
 
     def __init__(self):
         super().__init__()
@@ -1818,6 +1827,8 @@ class LibraryPage(QWidget):
         self.importBtn.clicked.connect(self.importAudio.emit)
         self.openBtn = QPushButton(_("Abrir EPUB…")); self.openBtn.setObjectName("open")
         self.openBtn.setCursor(Qt.PointingHandCursor)
+        self.openBtn.setToolTip(_("Abre un EPUB para narrarlo, o un libro que te han compartido (.storyteller). "
+                                  "También puedes arrastrarlo a la ventana."))
         self.openBtn.clicked.connect(self.openEpub.emit)
         self.translateBtn = QPushButton(_("Traducir…")); self.translateBtn.setObjectName("tb")
         self.translateBtn.setCursor(Qt.PointingHandCursor)
@@ -1882,6 +1893,7 @@ class LibraryPage(QWidget):
             card = BookCard(b); card.opened.connect(self.openBook.emit)
             card.deleted.connect(self._delete_book)
             card.resumed.connect(self.resumeBook.emit)
+            card.shared.connect(self.shareBook.emit)
             self.grid.insertWidget(self.grid.count() - 2, card)
 
     def _delete_book(self, folder):
@@ -3506,6 +3518,75 @@ class PlayerPage(QWidget):
         self.load_chap(i, self.player.playbackState() == QMediaPlayer.PlayingState)
 
 
+# ------------------------------------------------- compartir por mensaje (.storyteller)
+def share_size(b):
+    """«412 MB», «1,3 GB»: lo que ocupa lo que se va a mandar."""
+    if b is None:
+        return ""
+    if b >= 1000 ** 3:
+        return _sz(f"{b / 1000 ** 3:.1f} GB".replace(".", ","))
+    if b >= 1000 ** 2:
+        return f"{b // 1000 ** 2} MB"
+    return f"{max(1, b // 1000)} KB"
+
+
+def share_error_text(code, detail=""):
+    """En palabras, por qué no se pudo guardar o abrir un libro compartido."""
+    detail = str(detail or "")
+    if code in ("not_zip", "not_package"):
+        return _("Este archivo no es un libro de Storyteller (.storyteller) o está dañado.")
+    if code == "newer":
+        return _("Este libro se guardó con una versión más nueva de Storyteller (formato {0}). Actualiza "
+                 "Storyteller para abrirlo.").format(detail)
+    if code in ("bad_manifest", "bad_name", "missing"):
+        return _("El libro compartido está dañado o incompleto, no lo abro: {0}").format(detail)
+    if code == "too_big":
+        return _("El libro compartido es demasiado grande o está mal hecho, no lo abro: {0}").format(detail)
+    if code == "convert":
+        return _("No pude convertir el audio a MP3 (¿está ffmpeg instalado?): {0}").format(detail)
+    if code == "nothing":
+        return _("Este libro no tiene nada que compartir todavía.")
+    return _("No pude guardar o abrir el libro: {0}").format(detail)
+
+
+class ShareWorker(QThread):
+    """Guarda o abre un libro compartido sin congelar la ventana. job(progress, cancelled) -> resultado."""
+    progress = Signal(int)
+    done = Signal(str)
+    failed = Signal(str, str)
+    canceled = Signal()
+
+    def __init__(self, job):
+        super().__init__()
+        self.job = job
+        self._cancel = False
+
+    def cancel(self):
+        self._cancel = True
+
+    def run(self):
+        last = [-1]
+
+        def progress(done, total):
+            pct = min(100, int(done * 100 / total)) if total else 0
+            if pct != last[0]:
+                last[0] = pct
+                self.progress.emit(pct)
+
+        try:
+            result = self.job(progress, lambda: self._cancel)
+        except st_share.Cancelled:
+            self.canceled.emit()
+            return
+        except st_share.PackageError as e:
+            self.failed.emit(e.code, e.detail)
+            return
+        except Exception as e:
+            self.failed.emit("other", str(e))
+            return
+        self.done.emit(str(result))
+
+
 # ------------------------------------------------------------------- ventana
 class Cuentacuentos(QMainWindow):
     def __init__(self):
@@ -3527,6 +3608,8 @@ class Cuentacuentos(QMainWindow):
         self.library.resumeBook.connect(self._resume_gen)
         self.library.listenGen.connect(self._listen_gen)
         self.library.checkUpdates.connect(self.check_updates)
+        self.library.shareBook.connect(self.share_book)
+        self.setAcceptDrops(True)                          # soltar un EPUB o un .storyteller en la ventana
         # Mientras narra, la biblioteca enseña sola el libro y lo que va creciendo.
         self._libTimer = QTimer(self); self._libTimer.setInterval(4000)
         self._libTimer.timeout.connect(self._lib_tick)
@@ -3591,9 +3674,152 @@ class Cuentacuentos(QMainWindow):
         self.open_book(str(d))
 
     def open_epub(self):
-        path, _filter = QFileDialog.getOpenFileName(self, _("Elige un EPUB"), str(Path.home()),
-                                              _("Libros EPUB (*.epub)"))
-        if path: self._generate(path)
+        path, _filter = QFileDialog.getOpenFileName(self, _("Elige un EPUB o un libro de Storyteller"), str(Path.home()),
+                                                    _("Libros EPUB o de Storyteller (*.epub *.storyteller);;Todos (*.*)"))
+        if path: self.open_file(path)
+
+    # ---------------------------------------------------- compartir por mensaje (.storyteller)
+    def dragEnterEvent(self, e):
+        if any(u.isLocalFile() for u in e.mimeData().urls()):
+            e.acceptProposedAction()
+
+    def dropEvent(self, e):
+        files = [u.toLocalFile() for u in e.mimeData().urls() if u.isLocalFile()]
+        if files:
+            e.acceptProposedAction()
+            QTimer.singleShot(0, lambda: self.open_file(files[0]))
+
+    def open_file(self, path):
+        """Un EPUB se narra; un .storyteller se añade a la biblioteca. Se mira el contenido, no la extensión:
+        WhatsApp y el correo a veces la cambian."""
+        kind = st_share.sniff(path) if os.path.isfile(path) else None
+        if kind == "package":
+            self.open_package(path)
+        elif kind == "epub":
+            self.show_library()
+            self._generate(path)
+        elif path.lower().endswith(st_share.EXTENSION):
+            self.open_package(path)                         # dirá por qué no vale
+        else:
+            warn(self, _("Este archivo no es un EPUB ni un libro de Storyteller."), _("Abrir un libro compartido"))
+
+    def open_package(self, path):
+        try:
+            m, _infos = st_share.read_manifest(path)
+        except st_share.PackageError as e:
+            warn(self, share_error_text(e.code, e.detail), _("Abrir un libro compartido"))
+            return
+        title = None
+        if st_share.same_title(LOCAL_BOOKS, m["title"]):
+            title = st_share.copy_title(LOCAL_BOOKS, m["title"])
+            if not self._ask_add_copy(m["title"], title):
+                return
+        self._run_share(_("Abriendo «{0}»…").format(m["title"]),
+                        lambda progress, cancelled: str(st_share.install_package(
+                            path, LOCAL_BOOKS, title=title, progress=progress, cancelled=cancelled)),
+                        self._package_opened)
+
+    def _ask_add_copy(self, title, copy):
+        """El libro ya está: no se pisa nada, se pregunta si añadirlo como copia aparte."""
+        r = QMessageBox.question(self, _("Abrir un libro compartido"), _(
+            "«{0}» ya está en tu biblioteca. ¿Lo añado como copia aparte, «{1}»? El que tienes no se toca."
+        ).format(title, copy))
+        return r == QMessageBox.StandardButton.Yes
+
+    def _package_opened(self, folder):
+        self.library.refresh()
+        self.open_book(folder)
+
+    def share_book(self, folder):
+        """«Exportar para compartir»: el EPUB si no hay nada narrado; si lo hay, el paquete .storyteller;
+        si hay las dos cosas, se elige."""
+        d = Path(folder)
+        title = st_share.book_title(d)
+        try:
+            sizes = st_share.book_contents(d)
+        except (OSError, st_share.PackageError) as e:
+            warn(self, share_error_text("other", e), _("Exportar para compartir"))
+            return
+        if sizes["epub"] is None and sizes["package"] is None:
+            warn(self, share_error_text("nothing"), _("Exportar para compartir"))
+            return
+        kind = "package" if sizes["epub"] is None else "epub" if sizes["package"] is None \
+            else self._ask_share_kind(title, sizes)
+        if not kind:
+            return
+        size = sizes[kind]
+        if st_share.size_warning(size) == "messenger":
+            r = QMessageBox.question(self, _("Exportar para compartir"), _(
+                "Ocupa {0}: más de lo que aceptan WhatsApp y Telegram (2 GB). Para mandarlo, usa una nube o un "
+                "cable. ¿Lo guardo igualmente?").format(share_size(size)))
+            if r != QMessageBox.StandardButton.Yes:
+                return
+        ext = ".epub" if kind == "epub" else st_share.EXTENSION
+        out = self._ask_share_path(str(Path.home() / st_share.safe_filename(title, ext)), kind)
+        if not out:
+            return
+        if not out.lower().endswith(ext):
+            out += ext
+        if kind == "epub":
+            job = lambda progress, cancelled: (st_share.export_epub(d, out, progress, cancelled), out)[1]
+        else:
+            job = lambda progress, cancelled: (st_share.write_package(
+                d, out, f"Storyteller {__version__}", progress, cancelled), out)[1]
+        self._run_share(_("Preparando «{0}» para compartir…").format(title), job,
+                        lambda path: self._share_saved(path, size))
+
+    def _ask_share_kind(self, title, sizes):
+        box = QMessageBox(self)
+        box.setWindowTitle(_("Exportar para compartir"))
+        box.setText(_("¿Qué quieres compartir de «{0}»?").format(title))
+        if st_share.size_warning(sizes["package"]) == "mail":
+            box.setInformativeText(_("El audiolibro ocupa {0}: el correo no suele aceptar más de 25 MB, pero "
+                                     "WhatsApp y Telegram sí (hasta 2 GB).").format(share_size(sizes["package"])))
+        audio = box.addButton(_("Audiolibro (.storyteller) · {0}").format(share_size(sizes["package"])),
+                              QMessageBox.AcceptRole)
+        epub = box.addButton(_("Libro (EPUB) · {0}").format(share_size(sizes["epub"])), QMessageBox.AcceptRole)
+        box.addButton(QMessageBox.Cancel)
+        box.setDefaultButton(audio)
+        box.exec()
+        return {audio: "package", epub: "epub"}.get(box.clickedButton())
+
+    def _ask_share_path(self, suggested, kind):
+        filt = _("Libros EPUB (*.epub)") if kind == "epub" else _("Libro de Storyteller (*.storyteller)")
+        path, _filter = QFileDialog.getSaveFileName(self, _("Guardar para compartir"), suggested, filt)
+        return path
+
+    def _share_saved(self, path, size):
+        QMessageBox.information(self, _("Exportar para compartir"), _(
+            "Listo: {0}\nMándalo por WhatsApp, Telegram o correo. En el móvil se abre con Storyteller Mobile; en el "
+            "ordenador, con «Abrir EPUB…» o arrastrándolo a la ventana.").format(path))
+
+    def _run_share(self, label, job, on_done):
+        """job(progress, cancelled) en un hilo, con su barra y Cancelar; on_done(resultado) al acabar bien."""
+        dlg = QProgressDialog(label, _("Cancelar"), 0, 100, self)
+        dlg.setWindowTitle("Storyteller")
+        dlg.setWindowModality(Qt.WindowModal)
+        dlg.setMinimumDuration(0)
+        dlg.setAutoClose(False); dlg.setAutoReset(False)
+        dlg.setValue(0)
+        w = ShareWorker(job)
+        self._share_worker = w
+        dlg.canceled.connect(w.cancel)
+        w.progress.connect(dlg.setValue)
+
+        def finished_ok(result):
+            dlg.close()
+            on_done(result)
+
+        def failed(code, detail):
+            dlg.close()
+            warn(self, share_error_text(code, detail))
+
+        w.done.connect(finished_ok)
+        w.failed.connect(failed)
+        w.canceled.connect(dlg.close)
+        w.start()
+        dlg.show()
+        return w
 
     def import_audio(self):
         if self._whisper_missing():
@@ -4084,8 +4310,8 @@ def main():
         i = a.index("--lang"); del a[i:i + 2]
     if len(a) >= 2 and a[0] == "--book":
         QTimer.singleShot(200, lambda: win.open_book(a[1]))
-    elif a and a[0].lower().endswith(".epub"):
-        QTimer.singleShot(200, lambda: win._generate(a[0]))
+    elif a and os.path.isfile(a[0]):                   # Storyteller.bat libro.epub / libro.storyteller
+        QTimer.singleShot(200, lambda: win.open_file(a[0]))
     sys.exit(app.exec())
 
 

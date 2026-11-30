@@ -409,3 +409,29 @@
 407|I couldn’t read the settings: the file was damaged. I’ve saved it separately as {0} and carried on with the defaults; you’ll need to choose the engine, voice and server again.
 408|There is already a voice called “{0}”. Replace it with this one? The current one will be lost.
 409|Whisper stopped partway through the audio (out of memory?). What was transcribed is saved; you can Resume.
+410|Export to share…
+411|Saves the book to a file to send it by WhatsApp, Telegram or email and open it in another Storyteller, on a computer or a phone
+412|Opens an EPUB to narrate it, or a book someone has shared with you (.storyteller). You can also drag it onto the window.
+413|This file is not a Storyteller book (.storyteller), or it is damaged.
+414|This book was saved by a newer version of Storyteller (format {0}). Update Storyteller to open it.
+415|The shared book is damaged or incomplete, so I won’t open it: {0}
+416|The shared book is too big or badly made, so I won’t open it: {0}
+417|I couldn’t convert the audio to MP3 (is ffmpeg installed?): {0}
+418|This book has nothing to share yet.
+419|I couldn’t save or open the book: {0}
+420|Choose an EPUB or a Storyteller book
+421|EPUB or Storyteller books (*.epub *.storyteller);;All (*.*)
+422|Open a shared book
+423|This file is neither an EPUB nor a Storyteller book.
+424|Opening “{0}”…
+425|“{0}” is already in your library. Shall I add it as a separate copy, “{1}”? The one you have is left untouched.
+426|Export to share
+427|It takes up {0}: more than WhatsApp and Telegram accept (2 GB). To send it, use a cloud service or a cable. Save it anyway?
+428|Getting “{0}” ready to share…
+429|What do you want to share of “{0}”?
+430|The audiobook takes up {0}: email doesn’t usually accept more than 25 MB, but WhatsApp and Telegram do (up to 2 GB).
+431|Audiobook (.storyteller) · {0}
+432|Book (EPUB) · {0}
+433|Storyteller book (*.storyteller)
+434|Save to share
+435|Done: {0}\nSend it by WhatsApp, Telegram or email. On a phone it opens with Storyteller Mobile; on a computer, with “Open EPUB…” or by dragging it onto the window.

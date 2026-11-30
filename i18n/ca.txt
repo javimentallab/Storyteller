@@ -409,3 +409,29 @@
 407|No he pogut llegir la configuració: estava malmesa. L'he desada a part a {0} i continuo amb la de fàbrica; hauràs de tornar a triar el motor, la veu i el servidor.
 408|Ja hi ha una veu «{0}». La substitueixo per aquesta? La d'ara es perd.
 409|Whisper s'ha tallat a la meitat de l'àudio (falta memòria?). El que s'ha transcrit està desat; pots reprendre-la.
+410|Exporta per compartir…
+411|Desa el llibre en un fitxer per enviar-lo per WhatsApp, Telegram o correu i obrir-lo en un altre Storyteller, a l’ordinador o al mòbil
+412|Obre un EPUB per narrar-lo, o un llibre que t’han compartit (.storyteller). També el pots arrossegar a la finestra.
+413|Aquest fitxer no és un llibre de Storyteller (.storyteller) o està malmès.
+414|Aquest llibre es va desar amb una versió més nova de Storyteller (format {0}). Actualitza Storyteller per obrir-lo.
+415|El llibre compartit està malmès o incomplet, no l’obro: {0}
+416|El llibre compartit és massa gran o està mal fet, no l’obro: {0}
+417|No he pogut convertir l’àudio a MP3 (és instal·lat ffmpeg?): {0}
+418|Aquest llibre encara no té res per compartir.
+419|No he pogut desar o obrir el llibre: {0}
+420|Tria un EPUB o un llibre de Storyteller
+421|Llibres EPUB o de Storyteller (*.epub *.storyteller);;Tots (*.*)
+422|Obre un llibre compartit
+423|Aquest fitxer no és un EPUB ni un llibre de Storyteller.
+424|S’està obrint «{0}»…
+425|«{0}» ja és a la teva biblioteca. L’afegeixo com a còpia a part, «{1}»? El que tens no es toca.
+426|Exporta per compartir
+427|Ocupa {0}: més del que accepten WhatsApp i Telegram (2 GB). Per enviar-lo, fes servir un núvol o un cable. El deso igualment?
+428|S’està preparant «{0}» per compartir…
+429|Què vols compartir de «{0}»?
+430|L’audiollibre ocupa {0}: el correu no sol acceptar més de 25 MB, però WhatsApp i Telegram sí (fins a 2 GB).
+431|Audiollibre (.storyteller) · {0}
+432|Llibre (EPUB) · {0}
+433|Llibre de Storyteller (*.storyteller)
+434|Desa per compartir
+435|Fet: {0}\nEnvia’l per WhatsApp, Telegram o correu. Al mòbil s’obre amb Storyteller Mobile; a l’ordinador, amb «Obre EPUB…» o arrossegant-lo a la finestra.

@@ -409,3 +409,29 @@
 407|Non puiden ler a configuración: estaba danada. Gardeina á parte en {0} e sigo coa de fábrica; terás que volver elixir o motor, a voz e o servidor.
 408|Xa hai unha voz «{0}». Substitúoa por esta? A de agora pérdese.
 409|Whisper cortouse a metade do audio (falta memoria?). O transcrito está gardado; podes Retomar.
+410|Exportar para compartir…
+411|Garda o libro nun ficheiro para mandalo por WhatsApp, Telegram ou correo e abrilo noutro Storyteller, no ordenador ou no móbil
+412|Abre un EPUB para narralo, ou un libro que che compartiron (.storyteller). Tamén podes arrastralo á xanela.
+413|Este ficheiro non é un libro de Storyteller (.storyteller) ou está danado.
+414|Este libro gardouse cunha versión máis nova de Storyteller (formato {0}). Actualiza Storyteller para abrilo.
+415|O libro compartido está danado ou incompleto, non o abro: {0}
+416|O libro compartido é grande de máis ou está mal feito, non o abro: {0}
+417|Non puiden converter o audio a MP3 (está instalado ffmpeg?): {0}
+418|Este libro aínda non ten nada que compartir.
+419|Non puiden gardar nin abrir o libro: {0}
+420|Escolle un EPUB ou un libro de Storyteller
+421|Libros EPUB ou de Storyteller (*.epub *.storyteller);;Todos (*.*)
+422|Abrir un libro compartido
+423|Este ficheiro non é un EPUB nin un libro de Storyteller.
+424|Abrindo «{0}»…
+425|«{0}» xa está na túa biblioteca. Engádoo como copia á parte, «{1}»? O que tes non se toca.
+426|Exportar para compartir
+427|Ocupa {0}: máis do que aceptan WhatsApp e Telegram (2 GB). Para mandalo, usa unha nube ou un cable. Gárdoo igualmente?
+428|Preparando «{0}» para compartir…
+429|Que queres compartir de «{0}»?
+430|O audiolibro ocupa {0}: o correo non adoita aceptar máis de 25 MB, pero WhatsApp e Telegram si (ata 2 GB).
+431|Audiolibro (.storyteller) · {0}
+432|Libro (EPUB) · {0}
+433|Libro de Storyteller (*.storyteller)
+434|Gardar para compartir
+435|Listo: {0}\nMándao por WhatsApp, Telegram ou correo. No móbil ábrese con Storyteller Mobile; no ordenador, con «Abrir EPUB…» ou arrastrándoo á xanela.

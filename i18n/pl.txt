@@ -409,3 +409,29 @@
 407|Nie udało się odczytać ustawień: plik był uszkodzony. Zapisano go osobno jako {0}, a aplikacja działa dalej z ustawieniami domyślnymi; trzeba ponownie wybrać silnik, głos i serwer.
 408|Głos „{0}” już istnieje. Zastąpić go tym? Obecny zostanie utracony.
 409|Whisper zatrzymał się w połowie nagrania (za mało pamięci?). To, co przetranskrybowano, jest zapisane; możesz Wznowić.
+410|Eksportuj do udostępnienia…
+411|Zapisuje książkę w pliku, żeby wysłać ją przez WhatsApp, Telegram lub e-mail i otworzyć w innym Storytellerze, na komputerze lub telefonie
+412|Otwiera EPUB do czytania na głos albo książkę, którą ktoś Ci udostępnił (.storyteller). Możesz też przeciągnąć ją na okno.
+413|Ten plik nie jest książką Storytellera (.storyteller) albo jest uszkodzony.
+414|Ta książka została zapisana w nowszej wersji Storytellera (format {0}). Zaktualizuj Storytellera, żeby ją otworzyć.
+415|Udostępniona książka jest uszkodzona lub niepełna, nie otwieram jej: {0}
+416|Udostępniona książka jest za duża lub źle zrobiona, nie otwieram jej: {0}
+417|Nie udało się przekonwertować dźwięku na MP3 (czy ffmpeg jest zainstalowany?): {0}
+418|Ta książka nie ma jeszcze nic do udostępnienia.
+419|Nie udało się zapisać ani otworzyć książki: {0}
+420|Wybierz EPUB albo książkę Storytellera
+421|Książki EPUB lub Storytellera (*.epub *.storyteller);;Wszystkie (*.*)
+422|Otwórz udostępnioną książkę
+423|Ten plik nie jest ani EPUB, ani książką Storytellera.
+424|Otwieranie „{0}”…
+425|„{0}” jest już w Twojej bibliotece. Czy dodać ją jako osobną kopię, „{1}”? Tej, którą masz, nic się nie stanie.
+426|Eksportuj do udostępnienia
+427|Zajmuje {0}: więcej, niż przyjmują WhatsApp i Telegram (2 GB). Do wysłania użyj chmury albo kabla. Zapisać mimo to?
+428|Przygotowywanie „{0}” do udostępnienia…
+429|Co chcesz udostępnić z „{0}”?
+430|Audiobook zajmuje {0}: e-mail zwykle nie przyjmuje więcej niż 25 MB, ale WhatsApp i Telegram tak (do 2 GB).
+431|Audiobook (.storyteller) · {0}
+432|Książka (EPUB) · {0}
+433|Książka Storytellera (*.storyteller)
+434|Zapisz do udostępnienia
+435|Gotowe: {0}\nWyślij ją przez WhatsApp, Telegram lub e-mail. Na telefonie otwiera się w Storyteller Mobile; na komputerze przez „Otwórz EPUB…” albo przeciągając ją na okno.

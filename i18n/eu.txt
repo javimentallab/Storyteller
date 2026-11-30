@@ -409,3 +409,29 @@
 407|Ezin izan dut konfigurazioa irakurri: hondatuta zegoen. Aparte gorde dut hemen: {0}, eta fabrikako konfigurazioarekin jarraitzen dut; motorra, ahotsa eta zerbitzaria berriro aukeratu beharko dituzu.
 408|Badago «{0}» izeneko ahots bat. Honekin ordeztu? Oraingoa galdu egingo da.
 409|Whisper audioaren erdian eten da (memoria falta?). Transkribatutakoa gorde da; Berrekin dezakezu.
+410|Esportatu partekatzeko…
+411|Liburua fitxategi batean gordetzen du, WhatsApp, Telegram edo posta bidez bidaltzeko eta beste Storyteller batean irekitzeko, ordenagailuan edo mugikorrean
+412|EPUB bat irekitzen du narratzeko, edo partekatu dizuten liburu bat (.storyteller). Leihora arrastatu ere egin dezakezu.
+413|Fitxategi hau ez da Storyteller liburu bat (.storyteller), edo hondatuta dago.
+414|Liburu hau Storytellerren bertsio berriago batekin gorde zen ({0} formatua). Eguneratu Storyteller irekitzeko.
+415|Partekatutako liburua hondatuta edo osatu gabe dago; ez dut irekiko: {0}
+416|Partekatutako liburua handiegia da edo gaizki eginda dago; ez dut irekiko: {0}
+417|Ezin izan dut audioa MP3ra bihurtu (ffmpeg instalatuta al dago?): {0}
+418|Liburu honek ez du oraindik partekatzeko ezer.
+419|Ezin izan dut liburua gorde edo ireki: {0}
+420|Aukeratu EPUB bat edo Storyteller liburu bat
+421|EPUB edo Storyteller liburuak (*.epub *.storyteller);;Guztiak (*.*)
+422|Ireki partekatutako liburu bat
+423|Fitxategi hau ez da ez EPUB bat ez Storyteller liburu bat.
+424|«{0}» irekitzen…
+425|«{0}» zure liburutegian dago jada. Aparteko kopia gisa gehituko dut, «{1}»? Daukazuna ez da ukituko.
+426|Esportatu partekatzeko
+427|{0} hartzen ditu: WhatsApp-ek eta Telegram-ek onartzen dutena baino gehiago (2 GB). Bidaltzeko, erabili hodei bat edo kable bat. Gorde hala ere?
+428|«{0}» partekatzeko prestatzen…
+429|Zer partekatu nahi duzu «{0}» liburutik?
+430|Audioliburuak {0} hartzen ditu: postak ez du normalean 25 MB baino gehiago onartzen, baina WhatsApp-ek eta Telegram-ek bai (2 GB arte).
+431|Audioliburua (.storyteller) · {0}
+432|Liburua (EPUB) · {0}
+433|Storyteller liburua (*.storyteller)
+434|Gorde partekatzeko
+435|Eginda: {0}\nBidali WhatsApp, Telegram edo posta bidez. Mugikorrean Storyteller Mobile-rekin irekitzen da; ordenagailuan, «Ireki EPUBa…» erabiliz edo leihora arrastatuz.

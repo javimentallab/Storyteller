@@ -409,3 +409,29 @@
 407|Non sono riuscito a leggere le impostazioni: il file era danneggiato. L’ho salvato a parte in {0} e continuo con quelle predefinite; dovrai scegliere di nuovo motore, voce e server.
 408|Esiste già una voce “{0}”. La sostituisco con questa? Quella attuale andrà persa.
 409|Whisper si è interrotto a metà dell’audio (memoria insufficiente?). Quanto trascritto è salvato; puoi Riprendere.
+410|Esporta per condividere…
+411|Salva il libro in un file per inviarlo con WhatsApp, Telegram o e-mail e aprirlo in un altro Storyteller, sul computer o sul telefono
+412|Apre un EPUB per narrarlo, o un libro che ti hanno condiviso (.storyteller). Puoi anche trascinarlo sulla finestra.
+413|Questo file non è un libro di Storyteller (.storyteller) oppure è danneggiato.
+414|Questo libro è stato salvato con una versione più recente di Storyteller (formato {0}). Aggiorna Storyteller per aprirlo.
+415|Il libro condiviso è danneggiato o incompleto, non lo apro: {0}
+416|Il libro condiviso è troppo grande o fatto male, non lo apro: {0}
+417|Non sono riuscito a convertire l’audio in MP3 (ffmpeg è installato?): {0}
+418|Questo libro non ha ancora niente da condividere.
+419|Non sono riuscito a salvare o aprire il libro: {0}
+420|Scegli un EPUB o un libro di Storyteller
+421|Libri EPUB o di Storyteller (*.epub *.storyteller);;Tutti (*.*)
+422|Apri un libro condiviso
+423|Questo file non è né un EPUB né un libro di Storyteller.
+424|Apertura di “{0}”…
+425|“{0}” è già nella tua biblioteca. Lo aggiungo come copia a parte, “{1}”? Quello che hai non viene toccato.
+426|Esporta per condividere
+427|Occupa {0}: più di quanto accettano WhatsApp e Telegram (2 GB). Per inviarlo usa un cloud o un cavo. Lo salvo comunque?
+428|Preparazione di “{0}” per la condivisione…
+429|Cosa vuoi condividere di “{0}”?
+430|L’audiolibro occupa {0}: di solito l’e-mail non accetta più di 25 MB, ma WhatsApp e Telegram sì (fino a 2 GB).
+431|Audiolibro (.storyteller) · {0}
+432|Libro (EPUB) · {0}
+433|Libro di Storyteller (*.storyteller)
+434|Salva per condividere
+435|Fatto: {0}\nInvialo con WhatsApp, Telegram o e-mail. Sul telefono si apre con Storyteller Mobile; sul computer, con “Apri EPUB…” o trascinandolo sulla finestra.

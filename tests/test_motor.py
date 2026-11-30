@@ -377,7 +377,12 @@ class Textos(unittest.TestCase):
     SAME_AS_SPANISH = {("en", "No"), ("it", "No"), ("pt", "Copiar"), ("ca", "Sí"), ("ca", "No"),
                        ("gl", "Aceptar"), ("gl", "Copiar"), ("gl", "Whisper para revisar:"),
                        ("gl", "Modelo de Whisper:"), ("gl", "Buscando…"), ("gl", "Actualizar Storyteller"),
-                       ("gl", "Comprobando e instalando…")}
+                       ("gl", "Comprobando e instalando…"),
+                       ("gl", "Exportar para compartir…"), ("gl", "Exportar para compartir"),
+                       ("gl", "Abrir un libro compartido"), ("gl", "Preparando «{0}» para compartir…"),
+                       ("gl", "Audiolibro (.storyteller) · {0}"), ("gl", "Libro (EPUB) · {0}"),
+                       ("gl", "Libro de Storyteller (*.storyteller)"),
+                       ("it", "Audiolibro (.storyteller) · {0}"), ("it", "Libro (EPUB) · {0}")}
 
     def test_ningun_texto_nuevo_sin_traducir(self):
         for lang in [l for l in L.available() if l != "es"]:

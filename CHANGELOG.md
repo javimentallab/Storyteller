@@ -4,6 +4,17 @@
 
 ### Added
 - The interface is now also in Catalan, Galician and Basque (18 languages), like the Android app.
+- Share a book by message. *Export to share…* on a book in the library saves its EPUB or, if it is narrated or
+  half narrated, a `.storyteller` file: one ZIP with the EPUB, each chapter's audio, the synced text and where you
+  were listening, to send by WhatsApp, Telegram, email or anything that carries a file. If the book has both, you
+  choose; it says how big it is and warns over 2 GB (WhatsApp and Telegram) or 25 MB (email). *Open EPUB…* now
+  also opens `.storyteller` files, and so does dragging one onto the window or `Storyteller.bat <file>`: the book
+  goes into the library with its chapters, text and listening place, ready to listen with the text following the
+  voice, without narrating anything again (audio that isn't MP3, such as the AAC of Storyteller Mobile, is
+  converted to MP3 at 128 kbit/s with ffmpeg). If a book with that title is already there, it asks whether to add
+  it as a separate copy and never touches the one you have. Files that aren't valid, have paths outside the book
+  or come from a newer version are refused with a clear message. The same format as Storyteller Mobile, in both
+  directions: [docs/share-format.md](docs/share-format.md). No server is involved.
 
 ### Changed
 - Parallel streams now share out only the chapters still to be narrated, balanced by sentences, and each chapter is
