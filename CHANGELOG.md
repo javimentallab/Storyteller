@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 (2026-12-02)
 
 ### Added
 - The interface is now also in Catalan, Galician and Basque (18 languages), like the Android app.
@@ -36,6 +36,9 @@
   soupsieve 4 needs Python 3.11.5 or later.
 - OpenTelemetry updated from 1.45.1 to 1.45.2 (0.66b1 to 0.66b2 for its beta packages) in the F5 dependencies:
   CVE-2026-126360.
+- To get this on an existing installation, run the commands of the README again for the engines you use (XTTS,
+  Whisper, F5 or Reading the EPUB). The translation environment is installed only once and does not update by
+  itself: run `pip install -r engine/deps/translate/requirements.txt` with the Python of `engine/.venv-translate`.
 
 ## 1.3.3 (2026-11-08)
 
