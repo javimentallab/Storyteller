@@ -3,7 +3,7 @@
 # av<19 because faster-whisper 1.2.1 breaks with av 19 (TypeError: metadata_errors).
 -r ../base/requirements.txt
 anyio==4.15.1
-av==18.1.0
+av==18.1.1
 certifi==2026.10.18
 click==8.5.0
 colorama==0.4.6; sys_platform == 'win32'

@@ -36,6 +36,8 @@
   soupsieve 4 needs Python 3.11.5 or later.
 - OpenTelemetry updated from 1.45.1 to 1.45.2 (0.66b1 to 0.66b2 for its beta packages) in the F5 dependencies:
   CVE-2026-126360.
+- PyAV updated from 18.1.0 to 18.1.1 in the Whisper dependencies: 18.1.0 was withdrawn from PyPI for a memory
+  error when reading audio. It stays below 19, which faster-whisper 1.2.1 does not support.
 - To get this on an existing installation, run the commands of the README again for the engines you use (XTTS,
   Whisper, F5 or Reading the EPUB). The translation environment is installed only once and does not update by
   itself: run `pip install -r engine/deps/translate/requirements.txt` with the Python of `engine/.venv-translate`.

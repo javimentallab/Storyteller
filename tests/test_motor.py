@@ -17,7 +17,7 @@ import st_lang as L
 
 # Como los nombra pip de verdad: con guion bajo y con la versión local de PyTorch.
 DIST_INFO = {"torch": "torch-2.13.0+cu130", "torchaudio": "torchaudio-2.11.1", "f5-tts": "f5_tts-1.1.22",
-             "coqui-tts": "coqui_tts-0.28.0", "faster-whisper": "faster_whisper-1.2.1", "av": "av-18.1.0",
+             "coqui-tts": "coqui_tts-0.28.0", "faster-whisper": "faster_whisper-1.2.1", "av": "av-18.1.1",
              "num2words": "num2words-0.5.14", "beautifulsoup4": "beautifulsoup4-4.15.0", "lxml": "lxml-6.1.3"}
 # Los textos que mandan a instalar algo, y la ruta que tienen que nombrar.
 FALTA_MOTOR = {118: "engine/.venv-xtts", 348: "engine/.venv-xtts", 349: ""}
