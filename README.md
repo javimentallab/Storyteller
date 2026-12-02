@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="docs/player.png" width="49%" alt="Player: the sentence being read is highlighted">
-  <img src="docs/library.png" width="49%" alt="Library of narrated books">
+  <img src="docs/library.png" width="49%" alt="Library of narrated books: export to share, and resume a half-done book">
 </p>
 
 Desktop app (PySide6) that turns an **EPUB into a narrated audiobook** with a neural
