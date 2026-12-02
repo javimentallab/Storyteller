@@ -11,7 +11,10 @@ Aplicación de escritorio (PySide6) que convierte **EPUB en audiolibro narrado**
 voz neural, en el idioma que elijas (17 disponibles con XTTS), y lo reproduce con
 **subtítulos sincronizados** (la frase que suena se resalta; clic para saltar). También
 **importa audiolibros existentes** y los **transcribe con Whisper** para generar esos
-subtítulos, y **traduce libros y documentos** entre 15 idiomas con TranslateGemma.
+subtítulos, **traduce libros y documentos** entre 16 idiomas con TranslateGemma y
+**comparte libros por mensaje** con otro ordenador o con un móvil con
+[Storyteller Mobile](https://github.com/javimentallab/Storyteller-Mobile), su app para Android.
+La interfaz está en 18 idiomas.
 
 Todo corre **en local** (GPU o CPU) o, si quieres, en un **servidor propio** por SSH.
 La narración también puede usar **cualquier servicio de voz por URL**: el tuyo o uno público con su clave.
@@ -64,11 +67,11 @@ o un servicio de voz; **F5 y Whisper son opcionales** y se instalan aparte, solo
 - **Compartir un libro por mensaje**: *Exportar para compartir…* en un libro guarda su EPUB o, si está narrado,
   un archivo `.storyteller` con el audio, el texto sincronizado y por dónde ibas, para mandarlo por WhatsApp,
   Telegram, correo… *Abrir EPUB…* (o arrastrar el archivo a la ventana, o `Storyteller.bat <archivo>`) abre el
-  que llegue, también de Storyteller Mobile, listo para escuchar sin volver a narrar nada. Sin servidor ni red
+  que llegue, también de [Storyteller Mobile](https://github.com/javimentallab/Storyteller-Mobile), listo para escuchar sin volver a narrar nada. Sin servidor ni red
   propia: el archivo es el libro entero. [Formato](docs/share-format.md) (en inglés).
 - **Traducir documentos** (botón *Traducir…*) con **TranslateGemma**: EPUB, PDF, Word,
-  PowerPoint, Excel, subtítulos (SRT/VTT), TXT y Markdown, entre los idiomas de la
-  interfaz. Conserva párrafos, títulos, tablas y los tiempos de los subtítulos (las
+  PowerPoint, Excel, subtítulos (SRT/VTT), TXT y Markdown, entre 16 idiomas: los de la
+  interfaz salvo el gallego y el euskera. Conserva párrafos, títulos, tablas y los tiempos de los subtítulos (las
   cursivas o negritas sueltas dentro de una frase se pierden); un PDF se convierte en un
   EPUB traducido, sin su maquetación. En este equipo (llama.cpp, cargado solo mientras traduce) o en el servidor propio
   (Ollama por SSH). Se puede detener y reanudar, también con otro modelo, y el EPUB

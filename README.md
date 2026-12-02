@@ -10,8 +10,11 @@
 Desktop app (PySide6) that turns an **EPUB into a narrated audiobook** with a neural
 voice, in the language you choose (17 available with XTTS), and plays it with **synced
 subtitles** (the sentence being read is highlighted; click to jump). It also **imports
-existing audiobooks** and **transcribes them with Whisper** to make those subtitles, and
-**translates books and documents** between 15 languages with TranslateGemma.
+existing audiobooks** and **transcribes them with Whisper** to make those subtitles,
+**translates books and documents** between 16 languages with TranslateGemma, and **shares
+books by message** with another computer or a phone with
+[Storyteller Mobile](https://github.com/javimentallab/Storyteller-Mobile), its Android app.
+The interface is in 18 languages.
 
 Everything runs **locally** (GPU or CPU) or, if you like, on **your own server** over SSH.
 Narration can also use **any voice service by URL**: your own or a public one with its key.
@@ -65,11 +68,11 @@ XTTS or a voice service; **F5 and Whisper are optional** and are installed apart
 - **Share a book by message**: *Export to share…* on a book saves its EPUB or, if it is narrated, a
   `.storyteller` file with the audio, the synced text and where you were listening, to send by WhatsApp,
   Telegram, email… *Open EPUB…* (or dragging the file onto the window, or `Storyteller.bat <file>`) opens one
-  that arrives, also from Storyteller Mobile, ready to listen without narrating anything again. No server or
+  that arrives, also from [Storyteller Mobile](https://github.com/javimentallab/Storyteller-Mobile), ready to listen without narrating anything again. No server or
   network of yours involved: the file is the whole book. [Format](docs/share-format.md).
 - **Translate documents** (*Translate…* button) with **TranslateGemma**: EPUB, PDF, Word,
-  PowerPoint, Excel, subtitles (SRT/VTT), TXT and Markdown, between the interface
-  languages. Paragraphs, headings, tables and subtitle timings are kept (italics or bold
+  PowerPoint, Excel, subtitles (SRT/VTT), TXT and Markdown, between 16 languages: those of
+  the interface except Galician and Basque. Paragraphs, headings, tables and subtitle timings are kept (italics or bold
   inside a sentence are lost); a PDF becomes a translated EPUB, without its layout. On
   this computer (llama.cpp, loaded only
   while translating) or on your own server (Ollama over SSH). It can be stopped and
