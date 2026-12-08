@@ -192,7 +192,7 @@ class Coherencia(unittest.TestCase):
     def test_pillow_y_filelock_arreglados_en_todos(self):
         for name in ("xtts", "f5", "whisper"):
             with self.subTest(motor=name):
-                self.assertEqual(full(name)["filelock"], "4.2.4")
+                self.assertEqual(full(name)["filelock"], "4.3.1")
         for name in ("xtts", "f5", "translate"):
             with self.subTest(motor=name):
                 self.assertEqual(full(name)["pillow"], "13.0.0")
