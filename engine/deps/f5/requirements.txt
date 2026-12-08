@@ -37,7 +37,7 @@ einx==0.4.3
 ema-pytorch==0.8.3
 encodec==0.1.1
 f5-tts==1.1.22
-filelock==4.2.4
+filelock==4.3.1
 fire==0.7.1
 fonttools==4.66.1
 frozendict==2.4.7
