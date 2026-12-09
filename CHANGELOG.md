@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4.1 (2026-12-09)
+
+### Fixed
+- Changing chapter in the player took longer the longer the chapter was, with the window frozen in the meantime:
+  a chapter of almost five hours (3,365 sentences) took about two minutes to open, whether you changed it yourself
+  or the player moved on to the next one. The text was built one sentence at a time, and each new sentence made
+  the window lay out again all the ones before it. The whole chapter is now laid out at once, and the same chapter
+  opens in a fifth of a second. The text looks and works as before: the sentence being read is highlighted and
+  followed, and clicking a sentence jumps to it.
+
+### Security
+- filelock goes from 4.2.4 to 4.3.1 in the F5, Whisper and XTTS dependencies: CVE-2026-144333, CVE-2026-144334,
+  CVE-2026-144335, CVE-2026-144336, CVE-2026-144338, CVE-2026-144339, CVE-2026-144340, CVE-2026-144342,
+  CVE-2026-144349, CVE-2026-144350, CVE-2026-144351, CVE-2026-144352, CVE-2026-144353, CVE-2026-144381,
+  CVE-2026-144382, CVE-2026-144383, CVE-2026-144384, CVE-2026-144385, CVE-2026-144386, CVE-2026-144387,
+  CVE-2026-144388, CVE-2026-144389, CVE-2026-144391, CVE-2026-144392, CVE-2026-144393, CVE-2026-144394,
+  CVE-2026-144395, CVE-2026-144403, CVE-2026-144404 and CVE-2026-144405.
+
 ## 1.4.0 (2026-12-02)
 
 ### Added
