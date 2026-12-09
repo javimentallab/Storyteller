@@ -6,17 +6,18 @@ Lee un EPUB, lo manda al servidor para narrarlo con la voz neural,
 se trae la grabacion + el mapa de tiempos y lo reproduce (frase que suena
 resaltada, clic para saltar). La generacion corre en el servidor (GPU) por SSH.
 """
-import sys, os, re, json, shutil, subprocess, time, tempfile, threading
+import sys, os, re, json, shutil, subprocess, time, tempfile, threading, bisect
 from pathlib import Path
 
 from PySide6.QtCore import (Qt, QThread, Signal, QUrl, QTimer, QTranslator, QLibraryInfo, QProcess, QStandardPaths,
-                            QLockFile)
-from PySide6.QtGui import QShortcut, QKeySequence, QIcon, QFontDatabase, QFontMetrics, QDesktopServices
+                            QLockFile, QRectF)
+from PySide6.QtGui import (QShortcut, QKeySequence, QIcon, QFontDatabase, QFontMetrics, QDesktopServices, QFont, QColor,
+                           QPainter, QTextCursor, QTextCharFormat, QTextBlockFormat)
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QStackedWidget, QWidget, QVBoxLayout, QHBoxLayout,
     QPushButton, QLabel, QComboBox, QSlider, QScrollArea, QFileDialog, QProgressBar,
     QFrame, QMessageBox, QInputDialog, QLineEdit, QCheckBox, QProgressDialog, QSizePolicy, QGridLayout,
-    QDialog, QPlainTextEdit,
+    QDialog, QPlainTextEdit, QTextEdit,
 )
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput, QMediaDevices
 
@@ -1694,19 +1695,175 @@ class ImportWorker(QThread):
 
 
 # ------------------------------------------------------------------- widgets
-class Cue(QLabel):
-    clicked = Signal(float)
+class CueText(QTextEdit):
+    """El texto del capítulo: el título y debajo un párrafo por frase, en UN solo documento.
+    Antes era un QLabel por frase, y con el lector a la vista Qt recolocaba todas las
+    anteriores al llegar cada una: el capítulo 18 de Karamazov (3.365 frases) tardaba
+    ~2 min en abrirse. Así se monta de una vez. La frase que suena se pinta con su fondo
+    redondeado (paintEvent) y su color (formato de carácter de ese párrafo).
+    El párrafo 0 es el título; la frase i es el párrafo i + 1."""
+    clicked = Signal(int)                                 # índice de la frase pulsada
 
-    def __init__(self, text, start):
-        super().__init__(text)
-        self.start = start
-        self.setWordWrap(True)
-        self.setCursor(Qt.PointingHandCursor)
-        self.setProperty("active", False)
-        self.setObjectName("cue")
+    INK = QColor(230, 236, 245)
+    DIM = QColor(230, 236, 245, 102)                      # rgba(230,236,245,0.40)
+    ACTIVE_BG = QColor(92, 200, 224, 43)                  # rgba(92,200,224,0.17)
+
+    def __init__(self):
+        super().__init__()
+        self.setObjectName("reader")
+        self.setReadOnly(True)
+        self.setTextInteractionFlags(Qt.NoTextInteraction)
+        # Como los recuadros de antes: sin foco (espacio, flechas y Re Pág/Av Pág son del reproductor)
+        # y sin el menú de «Copiar / Seleccionar todo» del botón derecho.
+        self.setFocusPolicy(Qt.NoFocus)
+        self.setContextMenuPolicy(Qt.NoContextMenu)
+        self.setFrameShape(QFrame.NoFrame)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.viewport().setCursor(Qt.PointingHandCursor)
+        doc = self.document()
+        doc.setUndoRedoEnabled(False)
+        doc.setDocumentMargin(0)
+        self._margins()
+        self._active = -1
+        self._n = 0
+        title = QFont("Georgia", 1); title.setPixelSize(30); title.setWeight(QFont.DemiBold)
+        cue = QFont("Georgia", 1); cue.setPixelSize(21)
+        self._title_fmt = QTextCharFormat(); self._title_fmt.setFont(title); self._title_fmt.setForeground(self.INK)
+        self._title_blk = QTextBlockFormat(); self._title_blk.setBottomMargin(20)
+        self._cue_fmt = QTextCharFormat(); self._cue_fmt.setFont(cue); self._cue_fmt.setForeground(self.DIM)
+        self._cue_blk = QTextBlockFormat()
+        self._cue_blk.setLeftMargin(11); self._cue_blk.setRightMargin(11); self._cue_blk.setBottomMargin(8)
+
+    def _margins(self):
+        # Los del lector de antes; abajo, sitio para que la última frase suba hasta la mitad.
+        # Se ponen otra vez tras cada clear(), que los devuelve a cero.
+        root = self.document().rootFrame()
+        ff = root.frameFormat()
+        ff.setLeftMargin(28); ff.setRightMargin(28); ff.setTopMargin(26); ff.setBottomMargin(320)
+        root.setFrameFormat(ff)
+
+    @staticmethod
+    def _clean(t):
+        # Un salto de línea dentro de una frase la partiría en dos párrafos y descuadraría los índices.
+        return re.sub(r"[\r\n\u2028\u2029\v\f]+", " ", str(t))
+
+    def set_chapter(self, title, texts):
+        self._active = -1
+        doc = self.document()
+        doc.clear()
+        self._margins()
+        cur = QTextCursor(doc)
+        cur.beginEditBlock()
+        cur.setBlockFormat(self._title_blk)
+        cur.setCharFormat(self._title_fmt)
+        cur.insertText(self._clean(title))
+        self._n = 0
+        self._insert(cur, texts)
+        cur.endEditBlock()
+        self.verticalScrollBar().setValue(0)
+
+    def append(self, texts):
+        cur = QTextCursor(self.document())
+        cur.movePosition(QTextCursor.End)
+        cur.beginEditBlock(); self._insert(cur, texts); cur.endEditBlock()
+
+    def _insert(self, cur, texts):
+        texts = [self._clean(t) for t in texts]
+        if not texts:
+            return
+        # Todas de golpe: un párrafo por frase («\n» en insertText = párrafo nuevo).
+        cur.insertBlock(self._cue_blk, self._cue_fmt)
+        cur.insertText("\n".join(texts), self._cue_fmt)
+        self._n += len(texts)
+
+    def count(self):
+        return self._n
+
+    def _block(self, i):
+        return self.document().findBlockByNumber(i + 1)
+
+    def set_active(self, i):
+        """Resalta la frase i (-1 = ninguna)."""
+        if i == self._active:
+            return
+        for j, color in ((self._active, self.DIM), (i, self.INK)):
+            b = self._block(j) if 0 <= j < self._n else None
+            if b is not None and b.isValid():
+                f = QTextCharFormat(); f.setForeground(color)
+                c = QTextCursor(b); c.movePosition(QTextCursor.EndOfBlock, QTextCursor.KeepAnchor)
+                c.mergeCharFormat(f)
+        old = self._active
+        self._active = i
+        for j in (old, i):
+            r = self._viewport_rect(j)
+            if r is not None:
+                self.viewport().update(r.adjusted(-2, -2, 2, 2))
+
+    def active(self):
+        return self._active
+
+    def _doc_rect(self, i):
+        b = self._block(i) if 0 <= i < self._n else None
+        if b is None or not b.isValid():
+            return None
+        # El recuadro de antes: todo el ancho del lector y 4 px por encima y por debajo de las líneas.
+        lay = b.layout()
+        if lay is None or lay.lineCount() == 0:
+            self.document().documentLayout().blockBoundingRect(b)   # obliga a maquetar hasta ahí
+            lay = b.layout()
+            if lay is None or lay.lineCount() == 0:
+                return None
+        y = lay.position().y() + lay.boundingRect().top()
+        h = lay.boundingRect().height()
+        return QRectF(28, y - 4, self.document().textWidth() - 2 * 28, h + 8)
+
+    def _viewport_rect(self, i):
+        r = self._doc_rect(i)
+        if r is None:
+            return None
+        return r.translated(0, -self.verticalScrollBar().value()).toAlignedRect()
+
+    def ensure_visible(self, i, margin=140):
+        """Desplaza lo justo para que la frase i se vea con margin px por arriba y por abajo."""
+        r = self._doc_rect(i)
+        if r is None:
+            return
+        sb = self.verticalScrollBar(); h = self.viewport().height(); v = sb.value()
+        top, bottom = int(r.top()), int(r.bottom())
+        if bottom - top + 2 * margin > h:                   # no cabe con márgenes: su principio arriba
+            margin = max(0, (h - (bottom - top)) // 2)
+        if top - margin < v:
+            sb.setValue(top - margin)
+        elif bottom + margin > v + h:
+            sb.setValue(bottom + margin - h)
+
+    def paintEvent(self, e):
+        r = self._viewport_rect(self._active)
+        if r is not None:
+            p = QPainter(self.viewport())
+            p.setRenderHint(QPainter.Antialiasing)
+            p.setPen(Qt.NoPen); p.setBrush(self.ACTIVE_BG)
+            p.drawRoundedRect(r, 6, 6)
+            p.end()
+        super().paintEvent(e)
+
+    def cue_at_point(self, pos):
+        """Frase bajo ese punto del viewport, o -1 (título, márgenes o debajo del texto)."""
+        y = pos.y() + self.verticalScrollBar().value()
+        b = self.cursorForPosition(pos).block()
+        i = b.blockNumber() - 1
+        r = self._doc_rect(i)
+        if r is None or not (r.top() <= y <= r.bottom()):
+            return -1
+        return i
 
     def mousePressEvent(self, e):
-        self.clicked.emit(self.start)
+        if e.button() == Qt.LeftButton:
+            i = self.cue_at_point(e.position().toPoint())
+            if i >= 0:
+                self.clicked.emit(i)
+                return
+        super().mousePressEvent(e)
 
 
 class BookCard(QFrame):
@@ -2767,7 +2924,7 @@ class PlayerPage(QWidget):
 
     def __init__(self):
         super().__init__()
-        self.manifest = []; self.cues = []; self.cap = 0
+        self.manifest = []; self.cues = []; self._cue_starts = []; self.cap = 0
         self.book_dir = None; self._autoscroll = False
         self._restore_pos = None; self._pb_last_save = 0.0; self._last_pos = 0; self._pb_orphan = False
         # Seguir la línea que suena: desplazar a mano lo para y a los FOLLOW_PAUSE s sin tocar vuelve solo.
@@ -2834,16 +2991,10 @@ class PlayerPage(QWidget):
         hb2.addWidget(self.chap, 2)
         root.addWidget(head)
 
-        self.scroll = QScrollArea(); self.scroll.setWidgetResizable(True); self.scroll.setObjectName("reader")
-        self.scroll.verticalScrollBar().valueChanged.connect(self.on_user_scroll)
-        inner = QWidget(); self.reader = QVBoxLayout(inner)
-        self.reader.setContentsMargins(28, 26, 28, 320); self.reader.setSpacing(2)
-        self.chtitle = QLabel(""); self.chtitle.setObjectName("chtitle"); self.chtitle.setWordWrap(True)
-        self.reader.addWidget(self.chtitle)
-        self.flow = QVBoxLayout(); self.flow.setSpacing(0); self.reader.addLayout(self.flow)
-        self.reader.addStretch(1)
-        self.scroll.setWidget(inner)
-        root.addWidget(self.scroll, 1)
+        self.text = CueText()
+        self.text.verticalScrollBar().valueChanged.connect(self.on_user_scroll)
+        self.text.clicked.connect(lambda i: 0 <= i < len(self.cues) and self.seek_to(float(self.cues[i]["start"])))
+        root.addWidget(self.text, 1)
 
         bar = QWidget(); bar.setObjectName("bar")
         bv = QVBoxLayout(bar); bv.setContentsMargins(16, 10, 16, 12); bv.setSpacing(8)
@@ -2932,8 +3083,8 @@ class PlayerPage(QWidget):
 
     def _page(self, direction):
         """Desplaza el texto una página (viewport) arriba/abajo."""
-        sb = self.scroll.verticalScrollBar()
-        step = sb.pageStep() or self.scroll.viewport().height()
+        sb = self.text.verticalScrollBar()
+        step = sb.pageStep() or self.text.viewport().height()
         sb.setValue(sb.value() + direction * int(step * 0.9))
 
     def _goto_position(self):
@@ -3187,14 +3338,8 @@ class PlayerPage(QWidget):
             except Exception:
                 data = {}
             self.cues = data.get("cues", [])
-            self.chtitle.setText(data.get("title") or m.get("title", ""))
-            while self.flow.count():
-                wdg = self.flow.takeAt(0).widget()
-                if wdg: wdg.deleteLater()
-            self.cue_widgets = []
-            for c in self.cues:
-                cue = Cue(c["text"], float(c["start"])); cue.clicked.connect(self.seek_to)
-                self.flow.addWidget(cue); self.cue_widgets.append((c, cue))
+            self.text.set_chapter(data.get("title") or m.get("title", ""), [c["text"] for c in self.cues])
+            self._cue_starts = [float(c["start"]) for c in self.cues]
         self._waiting = None; self._play_after_restore = False
         self._last_pos = pos or 0
         # El salto pendiente se aplica DESPUÉS de cambiar de fichero: setSource avisa
@@ -3217,7 +3362,7 @@ class PlayerPage(QWidget):
             elif autoplay:
                 self.player.play()
         if not same:
-            self.scroll.verticalScrollBar().setValue(0)
+            self.text.verticalScrollBar().setValue(0)
             self._follow_now()           # capítulo nuevo: vuelve a seguir la narración
             self._active_w = None
         self._place_cues()
@@ -3242,10 +3387,9 @@ class PlayerPage(QWidget):
         cues = data.get("cues", [])
         if len(cues) <= len(self.cues):
             return
-        for c in cues[len(self.cues):]:
-            cue = Cue(c["text"], float(c["start"])); cue.clicked.connect(self.seek_to)
-            self.flow.addWidget(cue); self.cue_widgets.append((c, cue))
+        self.text.append([c["text"] for c in cues[len(self.cues):]])
         self.cues = cues
+        self._cue_starts = [float(c["start"]) for c in self.cues]
         self._place_cues()
 
     # ---- página por la que va
@@ -3475,22 +3619,22 @@ class PlayerPage(QWidget):
                 self._pb_last_save = time.monotonic(); self._save_playback()
 
     def highlight(self, t):
-        active = None; started = 0
-        for i, (c, w) in enumerate(getattr(self, "cue_widgets", [])):
-            on = c["start"] <= t < c["end"]
-            if c["start"] <= t: started = i
-            if w.property("active") != on:
-                w.setProperty("active", on); w.style().unpolish(w); w.style().polish(w)
-            if on: active = w
+        # La última frase que ha empezado (búsqueda binaria: antes se recorrían todas en cada tic).
+        starts = getattr(self, "_cue_starts", [])
+        started = max(0, bisect.bisect_right(starts, t) - 1)
+        active = None
+        if starts and starts[started] <= t < float(self.cues[started]["end"]):
+            active = started
+        self.text.set_active(-1 if active is None else active)
         if active is not None:
             self._active_w = active
         self._show_page(started)
-        if active and self._follow.following(time.monotonic()):
+        if active is not None and self._follow.following(time.monotonic()):
             self._scroll_to(active)
 
-    def _scroll_to(self, w):
+    def _scroll_to(self, i):
         self._autoscroll = True
-        self.scroll.ensureWidgetVisible(w, 0, 140)
+        self.text.ensure_visible(i, 140)
         QTimer.singleShot(0, lambda: setattr(self, "_autoscroll", False))
 
     def on_user_scroll(self, _arg):
@@ -3506,9 +3650,9 @@ class PlayerPage(QWidget):
     def _follow_back(self):
         """Pasaron los segundos sin tocar: a la línea que suena, aunque esté en pausa."""
         self._follow.reset()
-        w = self._active_w
-        if w is not None and any(w is x for _c, x in getattr(self, "cue_widgets", [])):
-            self._scroll_to(w)
+        i = self._active_w                                  # índice de la última frase resaltada
+        if i is not None and 0 <= i < self.text.count():
+            self._scroll_to(i)
 
     def on_speed(self, idx):
         if 0 <= idx < len(self._speeds):
@@ -4229,11 +4373,7 @@ QComboBox QAbstractItemView { background: #18202e; selection-background-color: #
 #sec { font-family: "Georgia", serif; font-size: 16px; font-weight: 600; color: #e6ecf5; margin-top: 6px; }
 #trash { background: transparent; border: none; font-size: 15px; padding: 2px 6px; }
 #trash:hover { color: #ff8a80; }
-#chtitle { font-family: "Georgia", serif; font-size: 30px; font-weight: 600; margin-bottom: 18px; }
 #hint { color: #8c9ab0; font-size: 15px; }
-QLabel#cue { font-family: "Georgia", serif; font-size: 21px; color: rgba(230,236,245,0.40);
-    padding: 4px 6px; border-radius: 6px; }
-QLabel#cue[active="true"] { color: #e6ecf5; background: rgba(92,200,224,0.17); }
 #bar { background: #18202e; border-top: 1px solid #263246; }
 #progwrap { background: #18202e; border-top: 1px solid #263246; }
 #proglabel { color: #8c9ab0; font-size: 12px; }
